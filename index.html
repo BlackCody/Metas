@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>App de Metas</title>
+  <!-- Ícone SVG embutido minimalista -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Cpath d='M32 12L48 19v13c0 11.5-6.8 19.6-16 23-9.2-3.4-16-11.5-16-23V19l16-7z' fill='none' stroke='%2338bdf8' stroke-width='3.5'/%3E%3Cpath d='M23 33l6 6 12-13' fill='none' stroke='%23a3e635' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -312,9 +314,19 @@
                 <span>Registros TAF</span>
                 <span class="text-[11px] text-[#8a6d3b] dark:text-[#d4a373]">Histórico</span>
               </button>
+              <button data-filter="archived" data-label="Arquivadas" class="filter-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/10">
+                <span>Arquivadas</span>
+                <span class="text-[11px] text-stone-500 dark:text-stone-400">Baú</span>
+              </button>
             </div>
           </div>
 
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5.4-3.4 9.3-8 11-4.6-1.7-8-5.6-8-11V6.5L12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5" />
+            </svg>
+          </div>
           <div class="min-w-0">
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-white truncate">
               App de Metas
@@ -448,18 +460,18 @@
           <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 truncate" id="statTotalTarget">de R$ 0,00 planejados</p>
         </div>
       </div>
-    </section>
-
-    <!-- Active Filter Bar & Search -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
-      <div class="flex items-center gap-2">
-        <button id="activeFilterPill" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#2f3627] text-stone-100 dark:bg-[#4a543c] dark:text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition-all">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#b7c4a1]"></span>
-          <span id="activeFilterLabel">Todas</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <select
+          id="goalSortSelect"
+          aria-label="Ordenar metas"
+          class="px-3 py-2 rounded-lg bg-white/95 dark:bg-[#1a1d19] border border-stone-300 dark:border-stone-700/80 text-xs sm:text-sm text-stone-800 dark:text-stone-100 focus:outline-none focus:border-[#4a543c] shadow-sm cursor-pointer"
+        >
+          <option value="default">Ordenar: Padrão</option>
+          <option value="progress_desc">Maior %</option>
+          <option value="progress_asc">Menor %</option>
+          <option value="deadline_asc">Prazo mais próximo</option>
+          <option value="type">Tipo</option>
+        </select>
         <input
           type="search"
           id="goalSearchInput"
@@ -582,6 +594,16 @@
 
         <div id="tafFields" class="hidden space-y-3 rounded-xl bg-amber-500/5 border border-amber-500/20 p-3.5">
           <div>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">Presets de banca / edital</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyTafPreset('pm')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15 cursor-pointer">PM</button>
+              <button type="button" onclick="applyTafPreset('pc')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15 cursor-pointer">PC</button>
+              <button type="button" onclick="applyTafPreset('bombeiros')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15 cursor-pointer">Bombeiros</button>
+              <button type="button" onclick="applyTafPreset('pf')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15 cursor-pointer">PF</button>
+              <button type="button" onclick="applyTafPreset('exercito')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15 cursor-pointer">Exército</button>
+            </div>
+          </div>
+          <div>
             <label for="tafSessionsTarget" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Meta de treinos / simulados</label>
             <input type="number" id="tafSessionsTarget" min="1" step="1" value="12" placeholder="12" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-amber-500" />
           </div>
@@ -687,22 +709,29 @@
       <form id="amountForm" class="p-5 space-y-4">
         <p id="amountModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
         <input type="number" id="amountInput" min="0.01" step="0.01" required placeholder="0,00" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white text-base font-medium focus:outline-none focus:border-emerald-500" />
+        <input type="text" id="amountNoteInput" placeholder="Observação (opcional, ex: salário, bônus...)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-emerald-500" />
         <div class="flex items-center justify-end gap-2">
           <button type="button" id="cancelAmountBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancelar</button>
           <button type="submit" id="confirmAmountBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer">Confirmar</button>
         </div>
       </form>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 max-h-40 overflow-y-auto">
+        <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Extrato da meta</div>
+        <div id="amountStatementList" class="space-y-1.5 text-[11px]"></div>
+      </div>
     </div>
   </div>
 
   <!-- MODAL: Confirmar Exclusão -->
   <div id="deleteModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm">
-    <div class="modal-animate w-full max-w-xs rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 text-center">
-      <h3 class="text-base font-semibold text-slate-900 dark:text-white">Excluir meta?</h3>
-      <p id="deleteModalText" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">Essa ação não pode ser desfeita.</p>
-      <div class="flex items-center justify-center gap-2">
-        <button id="cancelDeleteBtn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium cursor-pointer">Cancelar</button>
-        <button id="confirmDeleteBtn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer">Excluir</button>
+    <div class="modal-animate w-full max-w-xs rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="p-5 space-y-3 text-center">
+        <h3 class="text-base font-semibold text-slate-900 dark:text-white">Excluir meta</h3>
+        <p id="deleteModalText" class="text-xs text-slate-500 dark:text-slate-400">Essa ação não pode ser desfeita.</p>
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancelar</button>
+          <button type="button" id="confirmDeleteBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer">Excluir</button>
+        </div>
       </div>
     </div>
   </div>
@@ -768,10 +797,15 @@
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Tempo do treino</div>
             <div id="tafDetailTimeSummary" class="text-xs text-stone-700 dark:text-stone-300 mt-0.5"></div>
-          </div>
-          <span id="tafDetailTimeDelta" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+          <div id="tafDetailPaceSummary" class="text-[11px] text-sky-700 dark:text-sky-300 font-medium mt-0.5"></div>
         </div>
-        <div id="tafDetailNotesBox" class="hidden rounded-xl bg-amber-500/5 border border-amber-500/20 p-3.5">
+        <span id="tafDetailTimeDelta" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+      </div>
+      <div id="tafDetailPrevComparison" class="hidden rounded-xl bg-stone-50 dark:bg-white/[0.03] border border-stone-200/80 dark:border-white/10 p-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1">Comparação com o treino anterior</div>
+        <div id="tafDetailPrevItems" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+      <div id="tafDetailNotesBox" class="hidden rounded-xl bg-amber-500/5 border border-amber-500/20 p-3.5">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Observações</div>
           <p id="tafDetailNotes" class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed"></p>
         </div>
@@ -803,6 +837,40 @@
           </label>
         </div>
         <textarea id="backupPreview" rows="6" readonly class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Novidades da Atualização -->
+  <div id="changelogModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-md rounded-2xl bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-stone-200 dark:border-white/10">
+        <div>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25 mb-1">
+            Atualização v1.3
+          </span>
+          <h2 class="text-lg font-bold text-stone-900 dark:text-white">O que mudou no app</h2>
+        </div>
+        <button id="closeChangelogBtn" type="button" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div class="rounded-xl bg-emerald-500/5 border border-emerald-500/20 p-3.5 space-y-1.5">
+          <div class="font-semibold text-emerald-700 dark:text-emerald-300">Adições</div>
+          <ul class="list-disc list-inside text-stone-700 dark:text-stone-300 space-y-1">
+            <li>Preset de banca <strong>PC (Polícia Civil)</strong> no formulário de metas TAF.</li>
+            <li>Aviso automático de atualizações na primeira abertura após atualizar.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-rose-500/5 border border-rose-500/20 p-3.5 space-y-1.5">
+          <div class="font-semibold text-rose-700 dark:text-rose-300">Retiradas e filtros</div>
+          <ul class="list-disc list-inside text-stone-700 dark:text-stone-300 space-y-1">
+            <li>Retirada de alertas nativos bloqueantes (substituídos por avisos e modais).</li>
+            <li>Filtro de exibição mantido nas abas e busca sem misturar metas arquivadas.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex items-center justify-end px-6 py-3.5 border-t border-stone-200 dark:border-white/10 bg-stone-50/70 dark:bg-white/[0.02]">
+        <button id="confirmChangelogBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer">Entendi</button>
       </div>
     </div>
   </div>
@@ -866,6 +934,7 @@
 
     let goals = loadGoals();
     let activeFilter = 'all';
+    let sortMode = 'default';
     let searchQuery = '';
     let pendingDeleteId = null;
     const previousCompletionMap = new Map();
@@ -1200,8 +1269,11 @@
           category: item.category ? String(item.category).slice(0, 40) : '',
           deadline: item.deadline || '',
           streak: Math.max(0, Number(item.streak) || 0),
+          lastCheckInDate: item.lastCheckInDate || '',
+          archived: Boolean(item.archived),
           tafConfig: item.tafConfig || null,
           logs: Array.isArray(item.logs) ? item.logs : [],
+          transactions: Array.isArray(item.transactions) ? item.transactions : [],
           createdAt: Number(item.createdAt) || Date.now()
         }));
         saveGoals();
@@ -1323,10 +1395,11 @@
     }
 
     function render() {
-      const totalGoals = goals.length;
-      const completedCount = goals.filter(g => g.current >= g.target).length;
-      const avgProgress = totalGoals > 0 ? Math.round(goals.reduce((a, g) => a + getProgress(g), 0) / totalGoals) : 0;
-      const finGoals = goals.filter(g => g.type === 'financial');
+      const activeGoals = goals.filter(g => !g.archived);
+      const totalGoals = activeGoals.length;
+      const completedCount = activeGoals.filter(g => g.current >= g.target).length;
+      const avgProgress = totalGoals > 0 ? Math.round(activeGoals.reduce((a, g) => a + getProgress(g), 0) / totalGoals) : 0;
+      const finGoals = activeGoals.filter(g => g.type === 'financial');
       const totalSaved = finGoals.reduce((a, g) => a + (Number(g.current) || 0), 0);
       const totalTarget = finGoals.reduce((a, g) => a + (Number(g.target) || 0), 0);
 
@@ -1366,8 +1439,6 @@
 
         document.getElementById('goalsCountLabel').textContent = `${filteredLogs.length} ${filteredLogs.length === 1 ? 'registro' : 'registros'}`;
         document.getElementById('tafLogsTotalBadge').textContent = `${filteredLogs.length} ${filteredLogs.length === 1 ? 'treino' : 'treinos'}`;
-        filteredLogs.innerHTML = '';
-        filteredLogs.length;
         tafLogsList.innerHTML = filteredLogs.map(({ goalId, goalTitle, idx, log }) => `
           <article class="rounded-2xl bg-white/95 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/80 p-4 shadow-sm flex flex-col justify-between gap-2">
             <div class="flex items-start justify-between gap-2">
@@ -1399,6 +1470,10 @@
       grid.classList.remove('hidden');
 
       const filtered = goals.filter(g => {
+        const isArchived = Boolean(g.archived);
+        if (activeFilter === 'archived') return isArchived && (!searchQuery || `${g.title} ${g.category || ''}`.toLowerCase().includes(searchQuery));
+        if (isArchived) return false;
+
         const period = g.period || 'padrao';
         const matchTab =
           activeFilter === 'all' ? true :
@@ -1421,7 +1496,17 @@
       emptyState.classList.add('hidden');
       emptyState.classList.remove('flex');
 
-      const sorted = [...filtered].sort((a, b) => (a.current >= a.target ? 1 : 0) - (b.current >= b.target ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0));
+      const sorted = [...filtered].sort((a, b) => {
+        if (sortMode === 'progress_desc') return getProgress(b) - getProgress(a);
+        if (sortMode === 'progress_asc') return getProgress(a) - getProgress(b);
+        if (sortMode === 'deadline_asc') {
+          const da = a.deadline ? new Date(a.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+          const db = b.deadline ? new Date(b.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+          return da - db;
+        }
+        if (sortMode === 'type') return String(a.type).localeCompare(String(b.type));
+        return (a.current >= a.target ? 1 : 0) - (b.current >= a.target ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0);
+      });
 
       grid.innerHTML = sorted.map((goal, idx) => {
         const pct = Math.round(getProgress(goal));
@@ -1449,6 +1534,9 @@
 
       const milestone = getMilestoneBadge(pct);
       const paceHint = getPaceHint(goal);
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const checkedToday = goal.lastCheckInDate === todayIso;
+      const prSummary = isTaf ? getTafPersonalRecords(goal) : '';
 
       const actions = isFin
         ? `<div class="flex items-center gap-2">
@@ -1460,9 +1548,10 @@
                <button onclick="openTafLogModal('${goal.id}')" class="action-btn px-3.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold cursor-pointer">+ Registrar Treino</button>
                <button onclick="switchToFilter('taf-logs', 'Registros TAF')" class="action-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer">Ver Registros</button>
              </div>`
-          : `<div class="flex items-center gap-2">
+          : `<div class="flex flex-wrap items-center gap-2">
                <button onclick="adjustHabit('${goal.id}',-1)" ${goal.current <= 0 ? 'disabled' : ''} class="action-btn w-9 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 disabled:opacity-40 text-xs font-semibold cursor-pointer">-1</button>
-               <button onclick="adjustHabit('${goal.id}',1)" class="action-btn px-3.5 h-8 rounded-lg bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 border border-indigo-500/25 text-xs font-semibold cursor-pointer">+1</button>
+               <button onclick="adjustHabit('${goal.id}',1)" class="action-btn px-3 h-8 rounded-lg bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 border border-indigo-500/25 text-xs font-semibold cursor-pointer">+1</button>
+               <button onclick="checkInHabitToday('${goal.id}')" class="action-btn px-3 h-8 rounded-lg text-xs font-semibold cursor-pointer ${checkedToday ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30' : 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/30'}">${checkedToday ? 'Hoje OK' : 'Hoje feito'}</button>
              </div>`;
 
         const staggerDelay = Math.min(idx * 55, 330);
@@ -1493,6 +1582,7 @@
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   <button onclick="openEditGoalModal('${goal.id}')" class="action-btn px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-indigo-600 hover:bg-indigo-500/10 cursor-pointer" title="Editar">Editar</button>
+                  <button onclick="toggleArchiveGoal('${goal.id}')" class="action-btn px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-amber-600 hover:bg-amber-500/10 cursor-pointer" title="${goal.archived ? 'Restaurar' : 'Arquivar'}">${goal.archived ? 'Restaurar' : 'Arquivar'}</button>
                   <button onclick="openDeleteModal('${goal.id}')" class="action-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 cursor-pointer" title="Excluir">✕</button>
                 </div>
               </div>
@@ -1500,8 +1590,9 @@
                 <div class="truncate">${valueTxt}</div>
                 <span class="text-xs font-semibold ${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}">${pct}%</span>
               </div>
+              ${prSummary ? `<div class="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1 mb-2.5 truncate">PR: ${escapeHTML(prSummary)}</div>` : ''}
               ${boxStyle !== 'compacto' ? `
-                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
                   <div class="progress-fill ${isDone ? 'shimmer-bar' : ''} h-full rounded-full bg-gradient-to-r ${barGrad}" style="width:${pct}%"></div>
                 </div>
               ` : ''}
@@ -1542,7 +1633,52 @@
       render();
     }
 
-    // Amount Modal
+    function checkInHabitToday(id) {
+      const g = goals.find(x => x.id === id);
+      if (!g) return;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (g.lastCheckInDate === todayIso) {
+        showToast('Check-in de hoje já registrado.', 'indigo');
+        return;
+      }
+      g.lastCheckInDate = todayIso;
+      g.current = (Number(g.current) || 0) + 1;
+      g.streak = (Number(g.streak) || 0) + 1;
+      saveGoals();
+      render();
+      showToast('Hoje feito! Sequência atualizada.', 'emerald');
+    }
+
+    function toggleArchiveGoal(id) {
+      const g = goals.find(x => x.id === id);
+      if (!g) return;
+      g.archived = !g.archived;
+      saveGoals();
+      render();
+      showToast(g.archived ? 'Meta arquivada.' : 'Meta restaurada.', 'indigo');
+    }
+
+    function getTafPersonalRecords(goal) {
+      const logs = Array.isArray(goal.logs) ? goal.logs : [];
+      if (logs.length === 0) return '';
+      const bests = [];
+      TAF_EXERCISES.forEach(ex => {
+        let maxVal = null;
+        logs.forEach(l => {
+          const v = l && l.values ? Number(l.values[ex.key]) : NaN;
+          if (Number.isFinite(v) && v > 0 && (maxVal === null || v > maxVal)) maxVal = v;
+        });
+        if (maxVal !== null) bests.push(`${ex.label} ${maxVal}${ex.unit === 'km' ? 'km' : ''}`);
+      });
+      let bestTime = null;
+      logs.forEach(l => {
+        const t = l && l.time ? Number(l.time.actual) : NaN;
+        if (Number.isFinite(t) && t > 0 && (bestTime === null || t < bestTime)) bestTime = t;
+      });
+      if (bestTime !== null) bests.push(`Tempo ${bestTime}m`);
+      return bests.slice(0, 3).join(' • ');
+    }
+
     const amountModal = document.getElementById('amountModal');
     let pendingAmountAction = null;
 
@@ -1558,17 +1694,40 @@
       document.getElementById('amountModalTitle').textContent = mode === 'deposit' ? 'Depositar valor' : 'Retirar valor';
       document.getElementById('amountModalSubtitle').textContent = `${g.title} (Atual: ${formatBRL(g.current)})`;
       document.getElementById('amountInput').value = '';
+      document.getElementById('amountNoteInput').value = '';
+      renderAmountStatement(g);
       const btn = document.getElementById('confirmAmountBtn');
-      btn.textContent = mode === 'deposit' ? 'Depositar' : 'Retirar';
-      btn.className = `px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer ${
-        mode === 'deposit' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-slate-800 hover:bg-slate-700'
-      }`;
+      if (btn) {
+        btn.textContent = mode === 'deposit' ? 'Depositar' : 'Retirar';
+        btn.className = mode === 'deposit'
+          ? 'px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 cursor-pointer'
+          : 'px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 cursor-pointer';
+      }
       openAnimatedModal(amountModal);
     }
 
     document.getElementById('closeAmountModalBtn').addEventListener('click', closeAmountModal);
     document.getElementById('cancelAmountBtn').addEventListener('click', closeAmountModal);
     amountModal.addEventListener('click', e => { if (e.target === amountModal) closeAmountModal(); });
+
+    function renderAmountStatement(g) {
+      const box = document.getElementById('amountStatementList');
+      if (!box) return;
+      const txs = Array.isArray(g.transactions) ? g.transactions : [];
+      if (txs.length === 0) {
+        box.innerHTML = `<p class="text-slate-500">Nenhuma movimentação registrada.</p>`;
+        return;
+      }
+      box.innerHTML = txs.slice(0, 8).map(tx => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-200/60 dark:border-slate-800/70 last:border-none">
+          <div class="min-w-0">
+            <span class="font-semibold ${tx.type === 'deposit' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${tx.type === 'deposit' ? '+' : '-'}${formatBRL(tx.amount)}</span>
+            ${tx.note ? `<span class="text-slate-500 ml-1 truncate">${escapeHTML(tx.note)}</span>` : ''}
+          </div>
+          <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(tx.date || '')}</span>
+        </div>
+      `).join('');
+    }
 
     document.getElementById('amountForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -1577,12 +1736,18 @@
       if (!Number.isFinite(val) || val <= 0) return;
       const g = goals.find(x => x.id === pendingAmountAction.id);
       if (!g) return;
+      const note = document.getElementById('amountNoteInput').value.trim();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (!Array.isArray(g.transactions)) g.transactions = [];
       if (pendingAmountAction.mode === 'deposit') {
         g.current = (Number(g.current) || 0) + val;
         g.streak = (Number(g.streak) || 0) + 1;
+        g.transactions.unshift({ type: 'deposit', amount: val, note, date: dateStr });
         showToast('Depósito registrado!', 'emerald');
       } else {
         g.current = Math.max(0, (Number(g.current) || 0) - val);
+        g.transactions.unshift({ type: 'withdraw', amount: val, note, date: dateStr });
         showToast('Retirada registrada!', 'indigo');
       }
       saveGoals();
@@ -1594,20 +1759,23 @@
     const deleteModal = document.getElementById('deleteModal');
     function closeDeleteModal() {
       pendingDeleteId = null;
-      closeAnimatedModal(deleteModal);
+      if (deleteModal) closeAnimatedModal(deleteModal);
     }
 
     function openDeleteModal(id) {
       const g = goals.find(x => x.id === id);
-      if (!g) return;
+      if (!g || !deleteModal) return;
       pendingDeleteId = id;
-      document.getElementById('deleteModalText').textContent = `Remover "${g.title}"? Essa ação não pode ser desfeita.`;
+      const textEl = document.getElementById('deleteModalText');
+      if (textEl) textEl.textContent = `Remover "${g.title}"? Essa ação não pode ser desfeita.`;
       openAnimatedModal(deleteModal);
     }
 
-    document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
-    deleteModal.addEventListener('click', e => { if (e.target === deleteModal) closeDeleteModal(); });
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    if (cancelDeleteBtn) cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+    if (deleteModal) deleteModal.addEventListener('click', e => { if (e.target === deleteModal) closeDeleteModal(); });
+    if (confirmDeleteBtn) confirmDeleteBtn.addEventListener('click', () => {
       if (!pendingDeleteId) return;
       goals = goals.filter(x => x.id !== pendingDeleteId);
       previousCompletionMap.delete(pendingDeleteId);
@@ -1686,6 +1854,40 @@
       { key: 'abdominal', label: 'Abdominais', unit: 'reps', checkId: 'tafExAbdominal', targetId: 'tafTargetAbdominal', step: '1' }
     ];
 
+    const TAF_PRESETS = {
+      pm: { corrida: 2.4, barra: 4, flexao: 24, abdominal: 32, sessions: 16 },
+      pc: { corrida: 2.5, barra: 4, flexao: 25, abdominal: 35, sessions: 16 },
+      bombeiros: { corrida: 2.8, barra: 6, flexao: 30, abdominal: 40, sessions: 20 },
+      pf: { corrida: 2.3, barra: 3, flexao: 26, abdominal: 34, sessions: 14 },
+      exercito: { corrida: 2.6, barra: 5, flexao: 28, abdominal: 38, sessions: 18 }
+    };
+
+    window.applyTafPreset = function(presetKey) {
+      const p = TAF_PRESETS[presetKey];
+      if (!p) return;
+      document.getElementById('tafSessionsTarget').value = p.sessions;
+      TAF_EXERCISES.forEach(ex => {
+        const chk = document.getElementById(ex.checkId);
+        const inp = document.getElementById(ex.targetId);
+        if (chk) chk.checked = true;
+        if (inp && p[ex.key] !== undefined) inp.value = p[ex.key];
+      });
+      showToast(`Preset ${presetKey.toUpperCase()} aplicado.`, 'indigo');
+    };
+
+    function computeTafPace(log) {
+      if (!log || !log.time || !log.values) return '';
+      const dist = Number(log.values.corrida);
+      const mins = Number(log.time.actual);
+      if (!Number.isFinite(dist) || dist <= 0 || !Number.isFinite(mins) || mins <= 0) return '';
+      const pace = mins / dist;
+      const wholeMin = Math.floor(pace);
+      const sec = Math.round((pace - wholeMin) * 60);
+      const secStr = sec === 60 ? '00' : String(sec).padStart(2, '0');
+      const minStr = sec === 60 ? String(wholeMin + 1) : String(wholeMin);
+      return `${minStr}:${secStr} min/km`;
+    }
+
     function formatTafLogParts(log) {
       if (!log) return '';
       const parts = [];
@@ -1697,7 +1899,8 @@
       }
       const timeInfo = getTafTimeComparison(log);
       if (timeInfo) {
-        parts.push(`<span class="text-sky-700 dark:text-sky-300 font-medium">Tempo: ${timeInfo.actual} min / alvo ${timeInfo.target} min (${timeInfo.label})</span>`);
+        const pace = computeTafPace(log);
+        parts.push(`<span class="text-sky-700 dark:text-sky-300 font-medium">Tempo: ${timeInfo.actual} min / alvo ${timeInfo.target} min (${timeInfo.label})${pace ? ` • Pace ${pace}` : ''}</span>`);
       }
       return parts.join(' • ');
     }
@@ -1769,6 +1972,9 @@
       const timeBox = document.getElementById('tafDetailTimeBox');
       if (timeInfo) {
         document.getElementById('tafDetailTimeSummary').textContent = `Feito: ${timeInfo.actual} min • Alvo: ${timeInfo.target} min`;
+        const pace = computeTafPace(log);
+        const paceEl = document.getElementById('tafDetailPaceSummary');
+        paceEl.textContent = pace ? `Pace calculado: ${pace}` : '';
         const deltaEl = document.getElementById('tafDetailTimeDelta');
         deltaEl.textContent = timeInfo.label;
         deltaEl.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${
@@ -1780,6 +1986,40 @@
         timeBox.classList.remove('hidden');
       } else {
         timeBox.classList.add('hidden');
+      }
+
+      const prevLog = g.logs[index + 1];
+      const prevBox = document.getElementById('tafDetailPrevComparison');
+      const prevItems = document.getElementById('tafDetailPrevItems');
+      if (prevLog && prevLog.values) {
+        const diffs = [];
+        TAF_EXERCISES.forEach(ex => {
+          const curV = values[ex.key];
+          const prevV = prevLog.values[ex.key];
+          if (curV !== undefined && prevV !== undefined && curV !== '' && prevV !== '') {
+            const delta = Number(curV) - Number(prevV);
+            if (Number.isFinite(delta) && delta !== 0) {
+              const sign = delta > 0 ? '+' : '';
+              const fmt = ex.step === '0.1' ? delta.toFixed(1) : String(Math.round(delta));
+              diffs.push(`<span class="px-2 py-0.5 rounded-md font-medium ${delta > 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">${ex.label}: ${sign}${fmt} ${ex.unit}</span>`);
+            }
+          }
+        });
+        if (log.time && prevLog.time && Number(log.time.actual) > 0 && Number(prevLog.time.actual) > 0) {
+          const tDelta = Number(log.time.actual) - Number(prevLog.time.actual);
+          if (tDelta !== 0) {
+            const faster = tDelta < 0;
+            diffs.push(`<span class="px-2 py-0.5 rounded-md font-medium ${faster ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}">Tempo: ${tDelta > 0 ? '+' : ''}${tDelta.toFixed(1)} min</span>`);
+          }
+        }
+        if (diffs.length > 0) {
+          prevItems.innerHTML = diffs.join('');
+          prevBox.classList.remove('hidden');
+        } else {
+          prevBox.classList.add('hidden');
+        }
+      } else {
+        prevBox.classList.add('hidden');
       }
 
       const statusBadge = document.getElementById('tafDetailStatusBadge');
@@ -2047,25 +2287,32 @@
       render();
     });
 
-    // Filters (Three Dots Menu)
+    document.getElementById('goalSortSelect').addEventListener('change', e => {
+      sortMode = e.target.value;
+      render();
+    });
+
     const tabsMenuBtn = document.getElementById('tabsMenuBtn');
     const tabsMenuDropdown = document.getElementById('tabsMenuDropdown');
-    const activeFilterLabel = document.getElementById('activeFilterLabel');
 
     function closeTabsMenu() {
+      if (!tabsMenuDropdown) return;
       tabsMenuDropdown.classList.add('hidden');
-      tabsMenuBtn.setAttribute('aria-expanded', 'false');
+      if (tabsMenuBtn) tabsMenuBtn.setAttribute('aria-expanded', 'false');
     }
 
-    function switchToFilter(filterKey, labelText) {
-      activeFilter = filterKey;
-      if (labelText) activeFilterLabel.textContent = labelText;
-      document.querySelectorAll('.filter-tab').forEach(b => {
-        const isCurrent = b.dataset.filter === filterKey;
-        b.className = isCurrent
-          ? 'filter-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer bg-[#2f3627] text-stone-100 dark:bg-[#4a543c] dark:text-white'
-          : 'filter-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800/80';
+    function switchToFilter(filter, label) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        const isActive = tab.dataset.filter === filter;
+        tab.className = `filter-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+          isActive
+            ? 'bg-[#2f3627] text-stone-100 dark:bg-[#4a543c] dark:text-white'
+            : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/10'
+        }`;
       });
+      const activePill = document.getElementById('activeFilterPill');
+      if (activePill && label) activePill.textContent = label;
       closeTabsMenu();
       render();
     }
@@ -2077,10 +2324,13 @@
       tabsMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
 
-    document.getElementById('activeFilterPill').addEventListener('click', e => {
-      e.stopPropagation();
-      tabsMenuBtn.click();
-    });
+    const activeFilterPill = document.getElementById('activeFilterPill');
+    if (activeFilterPill) {
+      activeFilterPill.addEventListener('click', e => {
+        e.stopPropagation();
+        tabsMenuBtn.click();
+      });
+    }
 
     document.addEventListener('click', e => {
       if (!tabsMenuDropdown.contains(e.target) && !tabsMenuBtn.contains(e.target)) {
@@ -2104,12 +2354,35 @@
         closeTafDetailModal();
         closeSecurityModal();
         closeBackupModal();
+        closeChangelogModal();
       }
     });
+
+    // Changelog Modal (first open after update)
+    const CHANGELOG_VERSION_KEY = 'app_de_metas_changelog_seen_v1_3';
+    const changelogModal = document.getElementById('changelogModal');
+
+    function closeChangelogModal() {
+      if (!changelogModal) return;
+      try { localStorage.setItem(CHANGELOG_VERSION_KEY, '1'); } catch (e) {}
+      closeAnimatedModal(changelogModal);
+    }
+
+    if (changelogModal) {
+      document.getElementById('closeChangelogBtn').addEventListener('click', closeChangelogModal);
+      document.getElementById('confirmChangelogBtn').addEventListener('click', closeChangelogModal);
+      changelogModal.addEventListener('click', e => { if (e.target === changelogModal) closeChangelogModal(); });
+    }
 
     render();
     if (security.enabled && (security.pinHash || security.credentialId)) {
       showLockScreen();
+    } else {
+      let seenChangelog = false;
+      try { seenChangelog = localStorage.getItem(CHANGELOG_VERSION_KEY) === '1'; } catch (e) {}
+      if (!seenChangelog && changelogModal) {
+        openAnimatedModal(changelogModal);
+      }
     }
   </script>
 </body>
